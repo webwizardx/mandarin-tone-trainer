@@ -3,6 +3,7 @@ export type { Tone } from "./classify";
 export { measure, toContour, toShape } from "./contour";
 export type { Contour, Features } from "./contour";
 export type { Correction } from "./correct";
+export { modelContour } from "./modelContours";
 export { checkGlide, createVoiceProfile, rangePosition } from "./profile";
 export type { GlideResult, ProfileResult, VoiceProfile } from "./profile";
 export { ENGINE_VERSION, curveDistance, scoreAttempt } from "./score";

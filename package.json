@@ -3,14 +3,19 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "engines": {
     "node": ">=22.12"
   },
   "scripts": {
+    "dev": "npm run dev --workspace @tone-trainer/web",
+    "build": "npm run build --workspace @tone-trainer/web",
     "test": "npm test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:e2e": "npm run test:e2e --workspace @tone-trainer/web",
+    "start": "npm run start --workspace @tone-trainer/web"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

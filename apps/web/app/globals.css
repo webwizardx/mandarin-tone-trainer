@@ -1,0 +1,239 @@
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#ffffff, #191919);
+  --raised: light-dark(#f4f4f4, #262626);
+  --text: light-dark(#191919, #efefef);
+  --muted: light-dark(#666666, #9c9c9c);
+  --line: light-dark(#dddddd, #3a3a3a);
+  --voice: light-dark(#257de0, #338ced);
+  --recording: light-dark(#c62f30, #eb6263);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+section {
+  margin-top: 1.5rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--raised);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--voice);
+  outline-offset: 2px;
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--surface);
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--raised);
+  font-size: 1.25rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem 0.5rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+tbody th {
+  font-weight: normal;
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.muted,
+.step {
+  color: var(--muted);
+}
+
+.problem:empty {
+  display: none;
+}
+
+.choices,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-top: 1.5rem;
+}
+
+.pinyin,
+.character {
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
+.tag {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.record {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--recording);
+}
+
+.recording {
+  border-color: var(--recording);
+}
+
+.recording .dot {
+  border-radius: 0.125rem;
+}
+
+.verdict {
+  margin-top: 1rem;
+}
+
+.verdict p {
+  margin: 0.25rem 0;
+}
+
+.correction {
+  font-size: 1.125rem;
+}
+
+.chart {
+  margin: 1rem 0 0;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+}
+
+.chart text {
+  fill: var(--muted);
+  font-size: 13px;
+}
+
+.chart .grid {
+  stroke: var(--line);
+}
+
+.chart path {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart path.reference {
+  stroke: var(--muted);
+  stroke-dasharray: 6 6;
+}
+
+.chart path.attempt {
+  stroke: var(--voice);
+}
+
+.chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.key::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  margin-right: 0.5rem;
+  border-top: 2.5px solid var(--voice);
+  vertical-align: middle;
+}
+
+.key.reference::before {
+  border-top: 2.5px dashed var(--muted);
+}
+
+@media (max-width: 30rem) {
+  .chart text {
+    font-size: 18px;
+  }
+}
