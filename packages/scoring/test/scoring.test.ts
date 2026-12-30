@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { curve, synthesize } from "../../pitch/test/synth";
 import {
   curveDistance,
+  modelContour,
   scoreAttempt,
   toContour,
   type Tone,
@@ -143,4 +144,23 @@ test("time warping forgives timing but not shape", () => {
   expect(curveDistance(step(0.5), step(0.58))).toBeLessThan(0.01);
   expect(curveDistance(step(0.3), step(0.7))).toBeGreaterThan(0.15);
   expect(curveDistance(line((x) => x), line((x) => 1 - x))).toBeGreaterThan(0.35);
+});
+
+test("each textbook shape is heard as its own tone and scores full marks against itself", () => {
+  for (const tone of [1, 2, 3, 4] as Tone[]) {
+    const take = synthesize((x) => {
+      const shape = modelContour(tone);
+      const next = Math.max(1, shape.findIndex(({ t }) => t >= x));
+      const [a, b] = [shape[next - 1]!, shape[next]!];
+      return 100 * 2 ** (a.pos + ((b.pos - a.pos) * (x - a.t)) / (b.t - a.t));
+    });
+    const result = scoreAttempt({
+      points: detectPitch(take.samples, take.sampleRate),
+      profile,
+      target: tone,
+      reference: modelContour(tone),
+    });
+    expect(result).toMatchObject({ heardTone: tone, correction: null });
+    expect(result.score).toBeGreaterThanOrEqual(95);
+  }
 });

@@ -1,0 +1,27 @@
+{
+  "name": "@tone-trainer/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "next typegen && tsc -p .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@tone-trainer/pitch": "0.1.0",
+    "@tone-trainer/scoring": "0.1.0",
+    "idb": "^8.0.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
+  }
+}

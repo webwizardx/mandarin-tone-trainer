@@ -12,7 +12,7 @@ import { checkGlide, createVoiceProfile, scoreAttempt, toContour } from "@tone-t
 const range = createVoiceProfile(detectSpeechPitch(speech, sampleRate));
 const glide = checkGlide(detectPitch(glideSamples, sampleRate));
 
-// Every attempt.
+// Every attempt. Without a native clip, use `modelContour(target)` as the reference.
 const result = scoreAttempt({
   points: detectPitch(samples, sampleRate),
   profile, // from createVoiceProfile
