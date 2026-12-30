@@ -1,0 +1,11 @@
+export { classifyTone } from "./classify";
+export type { Tone } from "./classify";
+export { measure, toContour, toShape } from "./contour";
+export type { Contour, Features } from "./contour";
+export type { Correction } from "./correct";
+export { checkGlide, createVoiceProfile, rangePosition } from "./profile";
+export type { GlideResult, ProfileResult, VoiceProfile } from "./profile";
+export { ENGINE_VERSION, curveDistance, scoreAttempt } from "./score";
+export type { AttemptInput, AttemptResult } from "./score";
+export { DEFAULT_THRESHOLDS } from "./thresholds";
+export type { Thresholds } from "./thresholds";

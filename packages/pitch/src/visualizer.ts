@@ -1,7 +1,8 @@
 /*
  * Ported to TypeScript from Globexix/mandarin-tone-visualizer, commit 51847b3
  * (https://github.com/Globexix/mandarin-tone-visualizer).
- * Types were added and `time` is now `t`. The results are the same as the original's.
+ * Types were added, `time` is now `t`, and `pitchFrames` was split out of
+ * `analyzeAudioBuffer`. The results are the same as the original's.
  *
  * MIT License
  *
@@ -198,7 +199,8 @@ export function choosePitchPath(frames: PitchFrame[]): PitchPoint[] {
   return path.reverse();
 }
 
-export function analyzeAudioBuffer(samples: Float32Array, sampleRate: number): PitchPoint[] {
+/** Pitch candidates every 10 ms. */
+export function pitchFrames(samples: Float32Array, sampleRate: number): PitchFrame[] {
   const frameSize = Math.max(1024, Math.round(sampleRate * 0.052));
   const hopSize = Math.max(128, Math.round(sampleRate * 0.01));
   const frames: PitchFrame[] = [];
@@ -206,7 +208,11 @@ export function analyzeAudioBuffer(samples: Float32Array, sampleRate: number): P
     const frame = pitchCandidates(samples.subarray(offset, offset + frameSize), sampleRate);
     frames.push({ t: (offset + frameSize * 0.5) / sampleRate, ...frame });
   }
-  return choosePitchPath(selectVoicedSegment(frames));
+  return frames;
+}
+
+export function analyzeAudioBuffer(samples: Float32Array, sampleRate: number): PitchPoint[] {
+  return choosePitchPath(selectVoicedSegment(pitchFrames(samples, sampleRate)));
 }
 
 function clamp01(value: number): number {
